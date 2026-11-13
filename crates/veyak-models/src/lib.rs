@@ -335,7 +335,9 @@ pub struct AdditionType {
 pub struct Workspace {
     pub id: String,
     pub name: String,
+    #[serde(default, alias = "created_at")]
     pub created_at: String,
+    #[serde(default, alias = "updated_at")]
     pub updated_at: String,
 }
 
@@ -344,8 +346,10 @@ pub struct Workspace {
 #[ts(export, export_to = "models.ts")]
 pub struct Collection {
     pub id: String,
+    #[serde(alias = "workspace_id")]
     pub workspace_id: String,
     pub name: String,
+    #[serde(default)]
     pub sort_order: i64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub active_environment_id: Option<String>,
@@ -356,9 +360,12 @@ pub struct Collection {
 #[ts(export, export_to = "models.ts")]
 pub struct Folder {
     pub id: String,
+    #[serde(alias = "collection_id")]
     pub collection_id: String,
+    #[serde(default, alias = "parent_folder_id")]
     pub parent_folder_id: Option<String>,
     pub name: String,
+    #[serde(default)]
     pub sort_order: i64,
 }
 
@@ -403,6 +410,22 @@ impl RequestItem {
             RequestItem::Http(r) => r.sort_order,
             RequestItem::Grpc(r) => r.sort_order,
             RequestItem::GraphQL(r) => r.sort_order,
+        }
+    }
+
+    pub fn name(&self) -> &str {
+        match self {
+            RequestItem::Http(r) => &r.name,
+            RequestItem::Grpc(r) => &r.name,
+            RequestItem::GraphQL(r) => &r.name,
+        }
+    }
+
+    pub fn url(&self) -> &str {
+        match self {
+            RequestItem::Http(r) => &r.url,
+            RequestItem::Grpc(r) => &r.url,
+            RequestItem::GraphQL(r) => &r.url,
         }
     }
 }
@@ -835,13 +858,19 @@ pub struct PluginRecord {
 #[ts(export, export_to = "models.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct ActiveState {
+    #[serde(default, alias = "active_workspace_id")]
     pub active_workspace_id: Option<String>,
+    #[serde(default, alias = "active_environment_id")]
     pub active_environment_id: Option<String>,
+    #[serde(default, alias = "active_theme_id")]
     pub active_theme_id: Option<String>,
+    #[serde(default, alias = "active_collection_id")]
     pub active_collection_id: Option<String>,
+    #[serde(default, alias = "active_folder_id")]
     pub active_folder_id: Option<String>,
+    #[serde(default, alias = "active_item_id")]
     pub active_item_id: Option<String>,
-    #[serde(default)]
+    #[serde(default, alias = "collection_active_environments")]
     pub collection_active_environments: std::collections::HashMap<String, String>,
 }
 

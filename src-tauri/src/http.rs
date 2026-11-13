@@ -1,5 +1,4 @@
 use reqwest::header::{HeaderMap, HeaderName, HeaderValue, CONTENT_TYPE, COOKIE, SET_COOKIE};
-use serde_json::Value;
 use std::collections::{BTreeMap, HashMap};
 use std::time::{Duration, Instant};
 use tauri::State;
@@ -8,7 +7,7 @@ use crate::db;
 use crate::scripting;
 use veyak_error::{AppError, AppResult};
 use veyak_models::{
-    ApiKeyTarget, ApiRequest, ApiResponse, AppSettings, AuthType, BodyMode, CookieRow,
+    ApiKeyTarget, ApiRequest, ApiResponse, AppSettings, AuthType, BodyMode, CookieRow, HttpMethod,
 };
 
 /// Executes an `ApiRequest` end to end:
@@ -373,13 +372,24 @@ async fn apply_body(
     mut builder: reqwest::RequestBuilder,
     request: &ApiRequest,
 ) -> AppResult<reqwest::RequestBuilder> {
-    let mode = request.body.mode.unwrap_or(BodyMode::Json);
+    // GET and HEAD requests must not include a body
+    if matches!(request.method, HttpMethod::Get | HttpMethod::Head) {
+        return Ok(builder);
+    }
+
+    let Some(mode) = request.body.mode else {
+        if let Some(raw) = &request.body.raw {
+            if !raw.trim().is_empty() {
+                builder = builder.body(raw.clone());
+            }
+        }
+        return Ok(builder);
+    };
+
     match mode {
         BodyMode::Json => {
             if let Some(raw) = &request.body.raw {
                 if !raw.trim().is_empty() {
-                    serde_json::from_str::<Value>(raw)
-                        .map_err(|e| AppError::Invalid(format!("body is not valid JSON: {e}")))?;
                     builder = builder
                         .header(CONTENT_TYPE, "application/json")
                         .body(raw.clone());
