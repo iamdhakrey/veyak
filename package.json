@@ -1,29 +1,19 @@
 {
   "name": "Veyak",
-  "description": "Blazing-fast, native, offline-first multi-protocol API studio built with Rust and Tauri 2",
+  "description": "Blazing-fast, native, offline-first multi-protocol API studio built with Rust and GPUI",
   "private": true,
   "version": "0.8.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview",
-    "tauri": "tauri"
+    "preview": "vite preview"
   },
   "workspaces": [
     "crates/veyak-models"
   ],
   "dependencies": {
-    "@fabianlars/tauri-plugin-oauth": "2",
     "@tailwindcss/vite": "^4.3.1",
-    "@tauri-apps/api": "^2",
-    "@tauri-apps/plugin-deep-link": "^2.4.9",
-    "@tauri-apps/plugin-dialog": "^2.7.1",
-    "@tauri-apps/plugin-log": "~2",
-    "@tauri-apps/plugin-opener": "^2",
-    "@tauri-apps/plugin-process": "^2.3.1",
-    "@tauri-apps/plugin-store": "^2.4.4",
-    "@tauri-apps/plugin-updater": "^2.10.1",
     "@veyak-internal/models": "1.0.0",
     "codejar": "^4.3.0",
     "lucide-react": "^1.21.0",
@@ -35,7 +25,6 @@
     "zustand": "^5.0.14"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2",
     "@types/prismjs": "^1.26.6",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",

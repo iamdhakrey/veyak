@@ -1,6 +1,5 @@
 [workspace]
 members = [
-    "src-tauri",
     "crates/veyak-auth",
     "crates/veyak-models",
     "crates/veyak-db",
