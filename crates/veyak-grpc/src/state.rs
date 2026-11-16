@@ -7,7 +7,7 @@ use tokio::sync::RwLock;
 use veyak_error::AppResult;
 use veyak_models::GrpcService;
 
-/// Managed state for gRPC in Tauri.
+/// Managed state for gRPC.
 /// Caches DescriptorPools to prevent re-compiling AST / re-querying reflection on every request.
 #[derive(Default, Clone)]
 pub struct GrpcState {

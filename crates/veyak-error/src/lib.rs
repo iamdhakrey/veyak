@@ -1,10 +1,8 @@
 use serde::{Serialize, Serializer};
 
-/// Single error type for every command in the backend. Tauri requires
-/// command error types to implement `Serialize` (it ships them to the
-/// frontend as the rejected value of the `invoke()` promise) — we just
-/// serialize to the display string, which is enough for the UI to show
-/// in a toast/inline error without leaking internal error shapes.
+/// Single error type for commands and operations across the backend.
+/// Implements `Serialize` so errors can be serialized to JSON and shown
+/// in toasts or inline error views without leaking internal error shapes.
 #[derive(Debug, thiserror::Error)]
 pub enum AppError {
     #[error("not found: {0}")]

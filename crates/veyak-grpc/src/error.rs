@@ -48,7 +48,7 @@ impl Error {
     }
 }
 
-// Allows serializing errors directly across Tauri IPC or REST boundaries
+// Allows serializing errors directly across UI IPC or boundary layers
 impl Serialize for Error {
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
     where

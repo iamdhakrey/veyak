@@ -5,7 +5,7 @@
 # ⚡ Veyak ⚡
 
 ### The Native Multi-Protocol API Studio Built for Speed & Privacy
-**Sub-100ms startup, native OS keyring encryption, embedded QuickJS scripting, and zero cloud walls — powered by Rust & Tauri 2.**
+**Sub-100ms startup, native OS keyring encryption, embedded QuickJS scripting, and zero cloud walls — powered by Rust & GPUI.**
 
 [![Download](https://img.shields.io/github/v/release/Veyak/veyak?style=for-the-badge&color=6366F1&label=Download)](https://github.com/Veyak/veyak/releases/latest)
 [![GitHub Stars](https://img.shields.io/github/stars/Veyak/veyak?style=for-the-badge&logo=github&color=FACC15)](https://github.com/Veyak/veyak/stargazers)
@@ -50,8 +50,8 @@ Veyak is engineered around five fundamental pillars:
 ### 1. 🛡️ Native OS Keyring Encryption
 Your API keys, bearer tokens, OAuth credentials, and environment secrets should never live in unencrypted plaintext JSON on disk. Veyak integrates directly with your operating system's native keychain (**macOS Keychain**, **Windows Credential Manager**, and **Linux Secret Service / libsecret**). Secrets are encrypted at the hardware/OS level, ensuring private credentials never leak.
 
-### 2. 🚀 Native Systems Engineering (Rust + Tauri 2)
-No Electron. No bundled Chromium. No multi-hundred-megabyte memory footprints. Veyak pairs a high-performance native Rust core with Tauri 2 to achieve:
+### 2. 🚀 Native Systems Engineering (Rust + GPUI)
+No Electron. No bundled Chromium. No webview overhead. Veyak pairs a high-performance native Rust core with GPUI (GPU-accelerated native rendering) to achieve:
 - **Sub-100ms cold starts** — launches instantly when inspiration strikes.
 - **< 60 MB RAM footprint** — leaves your system resources free for heavy local containers, microservices, and compilers.
 - **< 20 MB installer** — tiny on disk, lightning-fast to download and update.
@@ -95,7 +95,7 @@ Automate pre-request token generation, sign custom headers, and validate respons
 
 | Dimension | Legacy Web-Wrapper Clients (Postman / Insomnia) | Veyak Native Studio |
 | :--- | :--- | :--- |
-| **Runtime Architecture** | Heavy Electron bundle (Chromium + Node.js) | **Native Rust + Tauri 2 (OS Webview)** |
+| **Runtime Architecture** | Heavy Electron bundle (Chromium + Node.js) | **Native Rust + GPUI (GPU-Accelerated)** |
 | **Idle Memory Consumption** | ~600 MB – 1.5 GB RAM | **< 60 MB RAM** |
 | **Cold Start Time** | 3.0s – 10.0s | **< 100 ms** |
 | **Account Requirement** | Mandatory cloud account / login walls | **100% Offline-First (No account required)** |

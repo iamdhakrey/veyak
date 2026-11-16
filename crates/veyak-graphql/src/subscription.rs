@@ -17,7 +17,7 @@ use uuid::Uuid;
 use veyak_error::{AppError, AppResult};
 use veyak_models::AppSettings;
 
-/// Event sent from the subscription read loop to the Tauri command layer.
+/// Event sent from the subscription read loop to the UI layer.
 #[derive(Debug, Clone)]
 pub struct GraphQlEvent {
     pub event_type: String, // "connecting" | "data" | "error" | "complete"

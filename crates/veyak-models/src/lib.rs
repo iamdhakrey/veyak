@@ -1,12 +1,10 @@
 use serde::{Deserialize, Serialize};
-use ts_rs::TS;
 
 use std::{collections::BTreeMap, str::FromStr};
 
 // ── Models ──────────────────────────────────────────────────────────────
-#[derive(Debug, Clone, Serialize, Deserialize, Default, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct AuthTokens {
     pub access_token: String,
     pub refresh_token: Option<String>,
@@ -15,25 +13,19 @@ pub struct AuthTokens {
     pub expires_at: u64,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct User {
     pub sub: String,
-    #[ts(optional)]
     pub name: Option<String>,
-    #[ts(optional)]
     pub email: Option<String>,
-    #[ts(optional)]
     pub picture: Option<String>,
-    #[ts(optional)]
     pub updated_at: Option<String>,
 }
 
 /// Persistent auth state saved to `auth.yaml`.
-#[derive(Debug, Clone, Serialize, Deserialize, Default, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct AuthState {
     pub user: Option<User>,
     pub tokens: Option<AuthTokens>,
@@ -51,8 +43,7 @@ pub struct PkceSession {
 // Requests
 // ---------------------------------------------------------------------
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, TS)]
-#[ts(export, export_to = "models.ts")]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 pub enum HttpMethod {
     #[serde(rename = "GET")]
     Get,
@@ -125,8 +116,7 @@ impl FromStr for HttpMethod {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
-#[ts(export, export_to = "models.ts")]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct KeyValueRow {
     pub id: String,
     pub key: String,
@@ -134,8 +124,7 @@ pub struct KeyValueRow {
     pub enabled: bool,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
-#[ts(export, export_to = "models.ts")]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct CookieRow {
     pub id: String,
     pub name: String,
@@ -143,40 +132,35 @@ pub struct CookieRow {
     pub domain: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct BasicAuth {
     pub username: String,
     pub password: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "models.ts")]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BearerAuth {
     pub token: String,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, TS)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub enum ApiKeyTarget {
     Header,
     Query,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct ApiKeyAuth {
     pub key: String,
     pub value: String,
     pub add_to: ApiKeyTarget,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default, TS)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub enum AuthType {
     #[default]
     None,
@@ -185,9 +169,8 @@ pub enum AuthType {
     ApiKey,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct AuthConfig {
     #[serde(rename = "type")]
     pub auth_type: AuthType,
@@ -196,9 +179,8 @@ pub struct AuthConfig {
     pub api_key: Option<ApiKeyAuth>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct UploadedFile {
     pub id: String,
     pub name: String,
@@ -209,9 +191,8 @@ pub struct UploadedFile {
     pub path: String,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, TS)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "kebab-case")]
-#[ts(export, export_to = "models.ts")]
 pub enum BodyMode {
     Json,
     FormData,
@@ -220,24 +201,18 @@ pub enum BodyMode {
     Multipart,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct RequestBody {
     pub mode: Option<BodyMode>,
-    #[ts(optional)]
     pub raw: Option<String>,
-    #[ts(optional)]
     pub form_data: Option<Vec<KeyValueRow>>,
-    #[ts(optional)]
     pub url_encoded: Option<Vec<KeyValueRow>>,
-    #[ts(optional)]
     pub files: Option<Vec<UploadedFile>>,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, TS, Default)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]
 #[serde(rename_all = "lowercase")]
-#[ts(export, export_to = "models.ts")]
 pub enum ScriptLanguage {
     #[default]
     Javascript,
@@ -246,18 +221,16 @@ pub enum ScriptLanguage {
     Rust,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct ScriptTestResult {
     pub name: String,
     pub passed: bool,
     pub error: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct ApiRequest {
     pub id: String,
     #[serde(default)]
@@ -278,25 +251,20 @@ pub struct ApiRequest {
     /// Has access to `request` and `environment` objects via the `veyak` namespace.
     /// Can mutate the request or set env vars via `veyak.environment.set("key", "value")`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[ts(optional)]
     pub pre_request_script: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[ts(optional)]
     pub pre_request_language: Option<ScriptLanguage>,
     /// Script snippet executed after the response is received.
     /// Has access to `request`, `response`, and `environment` objects via the `veyak` namespace.
     /// Can extract values and store them in env vars via `veyak.environment.set("key", "value")`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[ts(optional)]
     pub post_request_script: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[ts(optional)]
     pub post_request_language: Option<ScriptLanguage>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct ApiResponse {
     pub status: u16,
     pub status_text: String,
@@ -306,13 +274,10 @@ pub struct ApiResponse {
     pub cookies: Vec<CookieRow>,
     pub body: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[ts(optional)]
     pub console_output: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[ts(optional)]
     pub test_results: Option<Vec<ScriptTestResult>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[ts(optional)]
     pub env_updates: Option<BTreeMap<String, String>>,
 }
 
@@ -320,18 +285,16 @@ pub struct ApiResponse {
 // Workspaces / collections / folders
 // ---------------------------------------------------------------------
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct AdditionType {
     pub id: String,
     pub label: String,
     pub icon: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct Workspace {
     pub id: String,
     pub name: String,
@@ -341,9 +304,8 @@ pub struct Workspace {
     pub updated_at: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct Collection {
     pub id: String,
     #[serde(alias = "workspace_id")]
@@ -355,9 +317,8 @@ pub struct Collection {
     pub active_environment_id: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct Folder {
     pub id: String,
     #[serde(alias = "collection_id")]
@@ -369,14 +330,12 @@ pub struct Folder {
     pub sort_order: i64,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub enum RequestItem {
     Http(ApiRequest),
     Grpc(GrpcRequest),
     #[serde(rename = "graphql")]
-    #[ts(rename = "graphql")]
     GraphQL(GraphQlRequest),
 }
 
@@ -432,9 +391,8 @@ impl RequestItem {
 
 /// Nested tree shape sent to the frontend for rendering the sidebar in
 /// one shot, rather than making it re-assemble flat rows.
-#[derive(Debug, Clone, Serialize, TS)]
+#[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct CollectionTree {
     pub collection: Collection,
     pub folders: Vec<FolderNode>,
@@ -442,9 +400,8 @@ pub struct CollectionTree {
     pub requests: Vec<RequestItem>,
 }
 
-#[derive(Debug, Clone, Serialize, TS)]
+#[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct FolderNode {
     pub folder: Folder,
     pub children: Vec<FolderNode>,
@@ -455,9 +412,8 @@ pub struct FolderNode {
 // Environments
 // ---------------------------------------------------------------------
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct EnvironmentVariable {
     pub id: String,
     pub environmentid: String,
@@ -467,9 +423,8 @@ pub struct EnvironmentVariable {
     pub is_secret: bool,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct Environment {
     pub id: String,
     #[serde(default)]
@@ -480,9 +435,8 @@ pub struct Environment {
     pub sort_order: i64,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct EnvironmentWithVariables {
     pub environment: Environment,
     pub variables: Vec<EnvironmentVariable>,
@@ -492,9 +446,8 @@ pub struct EnvironmentWithVariables {
 // History
 // ---------------------------------------------------------------------
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct HistoryEntry {
     pub id: String,
     pub request_id: Option<String>,
@@ -512,9 +465,8 @@ pub struct HistoryEntry {
 // Import / Export
 // ---------------------------------------------------------------------
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct ImportSummary {
     pub collections_count: usize,
     pub folders_count: usize,
@@ -523,9 +475,8 @@ pub struct ImportSummary {
     pub warnings: Vec<String>,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default, TS)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]
 #[serde(rename_all = "lowercase")]
-#[ts(export, export_to = "models.ts")]
 pub enum ImportFormat {
     #[default]
     Auto,
@@ -536,9 +487,8 @@ pub enum ImportFormat {
     Veyak,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default, TS)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]
 #[serde(rename_all = "lowercase")]
-#[ts(export, export_to = "models.ts")]
 pub enum ExportFormat {
     #[default]
     Postman,
@@ -552,9 +502,8 @@ pub enum ExportFormat {
 // to a single persisted JSON blob (see migrations/0001_init.sql).
 // ---------------------------------------------------------------------
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct FontSettings {
     pub app_font_family: String,
     pub font_family: String,
@@ -577,9 +526,8 @@ impl Default for FontSettings {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct AppSettings {
     pub follow_redirects: bool,
     pub max_redirects: u32,
@@ -618,9 +566,8 @@ impl Default for AppSettings {
 /// themes are just a different value set for the same keys — the
 /// frontend applies a theme by writing these as CSS custom properties
 /// on `:root` at runtime (see commands/themes.rs doc comment).
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct ThemeUI {
     pub color_bg: String,
     pub color_panel: String,
@@ -681,9 +628,8 @@ impl Default for ThemeUI {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub enum ThemeVariant {
     Dark,
     Light,
@@ -695,9 +641,8 @@ impl Default for ThemeVariant {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct ThemeSyntax {
     pub comment: String,
     pub property: String,
@@ -734,9 +679,8 @@ impl Default for ThemeSyntax {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct ThemeTokens {
     pub ui: ThemeUI,
     pub syntax: ThemeSyntax,
@@ -759,9 +703,8 @@ fn default_theme_version() -> String {
     "1.0.0".to_string()
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct Theme {
     #[serde(rename = "$schema", default = "default_schema")]
     pub schema: String,
@@ -810,18 +753,16 @@ impl Default for Theme {
 // Plugins
 // ---------------------------------------------------------------------
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, TS)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub enum PluginHook {
     PreRequest,
     PostResponse,
 }
 
 /// `manifest.json` shape every plugin folder must provide.
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct PluginManifest {
     pub id: String,
     pub name: String,
@@ -836,9 +777,8 @@ pub struct PluginManifest {
     pub hooks: Vec<PluginHook>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct PluginRecord {
     pub id: String,
     pub name: String,
@@ -854,8 +794,7 @@ pub struct PluginRecord {
 // Active app state (last-selected workspace / environment / theme)
 // ---------------------------------------------------------------------
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "models.ts")]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ActiveState {
     #[serde(default, alias = "active_workspace_id")]
@@ -894,20 +833,18 @@ impl Default for ActiveState {
 
 /// A saved message template the user creates for reuse — persisted to
 /// YAML alongside the request that owns it.
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct WsSavedMessage {
     pub id: String,
     pub name: String,
     pub data: String,
 }
 
-/// Payload emitted over the Tauri event channel for each WS frame
+/// Payload emitted over the event channel for each WS frame
 /// (both sent and received).
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct WsEvent {
     pub connection_id: String,
     pub direction: String,
@@ -919,9 +856,8 @@ pub struct WsEvent {
 // gRPC
 // -------------------------------------------------------
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, TS)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub enum GrpcMethodType {
     #[serde(rename = "Unary")]
     Unary,
@@ -968,9 +904,8 @@ impl FromStr for GrpcMethodType {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub enum GrpcEventType {
     Info,
     Error,
@@ -980,9 +915,8 @@ pub enum GrpcEventType {
     ConnectionEnd,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "snake_case")]
-#[ts(export, export_to = "models.ts")]
 pub enum GrpcStreamType {
     Unary,
     ServerStream,
@@ -990,9 +924,8 @@ pub enum GrpcStreamType {
     BidiStream,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GrpcMethod {
     pub name: String,
     pub full_name: String,
@@ -1001,9 +934,8 @@ pub struct GrpcMethod {
     pub stream_type: GrpcStreamType,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GrpcService {
     pub name: String,
     pub full_name: String,
@@ -1017,9 +949,8 @@ impl Default for GrpcEventType {
 }
 
 /// Represents an imported `.proto` file in the workspace
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct ProtoFile {
     pub id: String,
     pub name: String,
@@ -1029,9 +960,8 @@ pub struct ProtoFile {
     pub include_dirs: Vec<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GrpcRequest {
     pub id: String,
     #[serde(default)]
@@ -1062,9 +992,8 @@ pub struct GrpcRequest {
     pub proto_file_ids: Vec<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GrpcResponse {
     /// gRPC status code (e.g., 0 for OK, 14 for Unavailable)
     pub status: u16,
@@ -1077,9 +1006,8 @@ pub struct GrpcResponse {
     pub message: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GrpcStreamEvent {
     pub connection_id: String,
     pub direction: String, // "Sent" | "Received"
@@ -1091,9 +1019,8 @@ pub struct GrpcStreamEvent {
 // GraphQL
 // -------------------------------------------------------
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default, TS)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub enum GraphQlRequestType {
     #[default]
     Query,
@@ -1102,9 +1029,8 @@ pub enum GraphQlRequestType {
 }
 
 /// A persisted GraphQL request item stored in a collection.
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GraphQlRequest {
     pub id: String,
     #[serde(default)]
@@ -1124,7 +1050,6 @@ pub struct GraphQlRequest {
     #[serde(default)]
     pub variables: String,
     #[serde(default)]
-    #[ts(optional)]
     pub operation_name: Option<String>,
     pub headers: Vec<KeyValueRow>,
     pub auth: AuthConfig,
@@ -1156,9 +1081,8 @@ impl Default for GraphQlRequest {
 }
 
 /// Response returned by `graphql_execute`.
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GraphQlResponse {
     pub status: u16,
     pub status_text: String,
@@ -1166,21 +1090,17 @@ pub struct GraphQlResponse {
     pub size_bytes: u64,
     pub headers: BTreeMap<String, String>,
     /// Pretty-printed `data` field, or `None` if absent
-    #[ts(optional)]
     pub data: Option<String>,
     /// Pretty-printed `errors` array, or `None` if absent
-    #[ts(optional)]
     pub errors: Option<String>,
     /// Pretty-printed `extensions` object, or `None` if absent
-    #[ts(optional)]
     pub extensions: Option<String>,
 }
 
-/// An event emitted over the Tauri `graphql://event` channel
+/// An event emitted over the `graphql://event` channel
 /// for each subscription message (data, error, complete, connecting).
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GraphQlSubscriptionEvent {
     pub connection_id: String,
     /// "data" | "error" | "complete" | "connecting"
@@ -1192,63 +1112,49 @@ pub struct GraphQlSubscriptionEvent {
 
 // ── Schema types (returned by introspection) ──────────────────────────
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GraphQlTypeRef {
     pub kind: String,
-    #[ts(optional)]
     pub name: Option<String>,
-    #[ts(optional)]
     pub of_type: Option<Box<GraphQlTypeRef>>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GraphQlArg {
     pub name: String,
-    #[ts(optional)]
     pub description: Option<String>,
     pub type_ref: GraphQlTypeRef,
-    #[ts(optional)]
     pub default_value: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GraphQlField {
     pub name: String,
-    #[ts(optional)]
     pub description: Option<String>,
     pub type_ref: GraphQlTypeRef,
     pub args: Vec<GraphQlArg>,
     pub is_deprecated: bool,
-    #[ts(optional)]
     pub deprecation_reason: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GraphQlEnumValue {
     pub name: String,
-    #[ts(optional)]
     pub description: Option<String>,
     pub is_deprecated: bool,
-    #[ts(optional)]
     pub deprecation_reason: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GraphQlSchemaType {
     pub name: String,
     /// OBJECT | SCALAR | INTERFACE | UNION | ENUM | INPUT_OBJECT
     pub kind: String,
-    #[ts(optional)]
     pub description: Option<String>,
     pub fields: Vec<GraphQlField>,
     pub input_fields: Vec<GraphQlArg>,
@@ -1256,15 +1162,11 @@ pub struct GraphQlSchemaType {
 }
 
 /// The top-level schema returned by introspection.
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[ts(export, export_to = "models.ts")]
 pub struct GraphQlSchema {
-    #[ts(optional)]
     pub query_type: Option<String>,
-    #[ts(optional)]
     pub mutation_type: Option<String>,
-    #[ts(optional)]
     pub subscription_type: Option<String>,
     pub types: Vec<GraphQlSchemaType>,
 }

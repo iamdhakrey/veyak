@@ -9,12 +9,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview"
   },
-  "workspaces": [
-    "crates/veyak-models"
-  ],
   "dependencies": {
     "@tailwindcss/vite": "^4.3.1",
-    "@veyak-internal/models": "1.0.0",
     "codejar": "^4.3.0",
     "lucide-react": "^1.21.0",
     "marked": "^14.0.0",
