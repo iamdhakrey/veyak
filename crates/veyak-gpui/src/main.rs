@@ -1083,6 +1083,8 @@ impl Render for VeyakApp {
             }
         });
 
+        let is_maximized = window.is_maximized();
+
         let is_palette_open = self.is_command_palette_open;
         let active_tab_id = self.tabs.active_tab_id.clone();
         let entity = cx.entity().clone();
@@ -1435,6 +1437,7 @@ impl Render for VeyakApp {
                 &theme,
                 ws_name.clone(),
                 env_name,
+                is_maximized,
                 cx.listener(|this, _, _, _| {
                     this.is_sidebar_open = !this.is_sidebar_open;
                 }),
@@ -2030,6 +2033,7 @@ fn main() {
             titlebar: Some(TitlebarOptions {
                 title: Some("Veyak Studio".into()),
                 appears_transparent: true,
+                traffic_light_position: Some(gpui_kit::point(px(12.0), px(12.0))),
                 ..Default::default()
             }),
             ..Default::default()
